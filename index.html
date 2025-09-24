@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KMRL Document Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card card">
+            <div class="login-header">
+                <h1>KMRL Document Management System</h1>
+                <p id="loginSubtitle">AI-Powered Multilingual Document Analysis</p>
+            </div>
+            <div class="card__body">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label class="form-label" id="usernameLabel">Username</label>
+                        <input type="text" id="username" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" id="passwordLabel">Password</label>
+                        <input type="password" id="password" class="form-control" required>
+                    </div>
+                    <button type="submit" class="btn btn--primary btn--full-width" id="loginButton">Login</button>
+                </form>
+                <div class="demo-credentials">
+                    <p><strong>Demo Credentials:</strong></p>
+                    <p>Admin: admin / admin123</p>
+                    <p>User: user / user123</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="main-app hidden">
+        <!-- Navigation Header -->
+        <nav class="nav-header">
+            <div class="container">
+                <div class="nav-content">
+                    <div class="nav-brand">
+                        <h2>KMRL DMS</h2>
+                        <span id="userRole" class="status status--info">User</span>
+                    </div>
+                    <div class="nav-actions">
+                        <div class="nav-menu">
+                            <button class="btn btn--secondary" id="dashboardBtn">Dashboard</button>
+                            <button class="btn btn--secondary" id="searchBtn">Search</button>
+                            <button class="btn btn--secondary hidden" id="uploadBtn">Upload</button>
+                            <button class="btn btn--secondary hidden" id="manageBtn">Manage</button>
+                        </div>
+                        <div class="language-selector">
+                            <select id="languageSelect" class="form-control language-select">
+                                <option value="en">🇺🇸 English</option>
+                                <option value="ml">🇮🇳 മലയാളം</option>
+                                <option value="hi">🇮🇳 हिंदी</option>
+                                <option value="ta">🇮🇳 தமிழ்</option>
+                            </select>
+                        </div>
+                        <button class="btn btn--outline" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Section -->
+        <div id="dashboardSection" class="section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="dashboardTitle">Dashboard</h2>
+                    <p id="welcomeMessage">Welcome to KMRL Document Management System</p>
+                </div>
+                
+                <!-- Architecture Diagram -->
+                <div class="architecture-diagram">
+                    <h3>System Architecture</h3>
+                    <img src="https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/aa9676b0120bc58605426c1550d3f8ad/a19dd2cc-4045-4852-934a-319431422d0c/af7791a4.png" alt="AI-Powered Document Management System Architecture" class="architecture-img">
+                </div>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card card">
+                        <div class="card__body">
+                            <h3 id="totalDocuments">0</h3>
+                            <p id="totalDocsLabel">Total Documents</p>
+                        </div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="card__body">
+                            <h3 id="compressedSize">0 MB</h3>
+                            <p id="compressedLabel">Compressed Storage</p>
+                        </div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="card__body">
+                            <h3 id="activeUsers">0</h3>
+                            <p id="activeUsersLabel">Active Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card card">
+                        <div class="card__body">
+                            <h3 id="languagesSupported">4</h3>
+                            <p id="languagesLabel">Languages Supported</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Section -->
+        <div id="searchSection" class="section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="searchTitle">Search Documents</h2>
+                    <p id="searchSubtitle">AI-powered document analysis and summarization</p>
+                </div>
+
+                <!-- Search Interface -->
+                <div class="search-interface">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" class="form-control search-input" placeholder="Search documents...">
+                        <button class="btn btn--primary search-button" id="searchSubmit">
+                            <span id="searchButtonText">Search</span>
+                        </button>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="search-filters">
+                        <select id="categoryFilter" class="form-control">
+                            <option value="">All Categories</option>
+                            <option value="Safety">Safety</option>
+                            <option value="Maintenance">Maintenance</option>
+                            <option value="Environmental">Environmental</option>
+                            <option value="HR">HR</option>
+                            <option value="Finance">Finance</option>
+                        </select>
+                        <select id="languageFilter" class="form-control">
+                            <option value="">All Languages</option>
+                            <option value="English">English</option>
+                            <option value="Malayalam">Malayalam</option>
+                            <option value="Hindi">Hindi</option>
+                            <option value="Tamil">Tamil</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Processing Indicator -->
+                <div id="processingIndicator" class="processing-indicator hidden">
+                    <div class="process-step">
+                        <div class="process-icon">🔍</div>
+                        <span>Analyzing documents...</span>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">📦</div>
+                        <span>Decompressing files...</span>
+                    </div>
+                    <div class="process-step">
+                        <div class="process-icon">🤖</div>
+                        <span>AI processing...</span>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+
+        <!-- Upload Section (Admin Only) -->
+        <div id="uploadSection" class="section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="uploadTitle">Upload Documents</h2>
+                    <p id="uploadSubtitle">Upload new documents to the system</p>
+                </div>
+
+                <!-- Upload Interface -->
+                <div class="upload-interface">
+                    <div class="upload-area" id="uploadArea">
+                        <div class="upload-content">
+                            <div class="upload-icon">📄</div>
+                            <h3 id="uploadAreaTitle">Drop files here or click to browse</h3>
+                            <p id="uploadAreaSubtitle">Supports PDF, DOC, DOCX, TXT files</p>
+                            <input type="file" id="fileInput" multiple accept=".pdf,.doc,.docx,.txt" class="hidden">
+                        </div>
+                    </div>
+
+                    <!-- Upload Progress -->
+                    <div id="uploadProgress" class="upload-progress hidden">
+                        <div class="progress-item">
+                            <span>Uploading files...</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="uploadProgressBar"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <span>Compressing...</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="compressProgressBar"></div>
+                            </div>
+                        </div>
+                        <div class="progress-item">
+                            <span>Storing in database...</span>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="storeProgressBar"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Upload History -->
+                    <div class="upload-history">
+                        <h3 id="uploadHistoryTitle">Recent Uploads</h3>
+                        <div id="uploadHistoryList" class="upload-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- User Management Section (Admin Only) -->
+        <div id="manageSection" class="section hidden">
+            <div class="container">
+                <div class="section-header">
+                    <h2 id="manageTitle">User Management</h2>
+                    <p id="manageSubtitle">Manage system users and permissions</p>
+                </div>
+
+                <!-- User List -->
+                <div class="user-management">
+                    <div class="user-list" id="userList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
